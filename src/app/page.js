@@ -503,7 +503,7 @@ export default function Home() {
       </Section>
 
       {/* ===== 6. WORK TEASER / PORTFOLIO PREVIEW ===== */}
-      <Section dark>
+      <Section dark className={styles.portfolioSection}>
         <div className="container">
           <motion.div
             className={styles.sectionHeader}

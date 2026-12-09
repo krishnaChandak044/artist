@@ -1101,3 +1101,32 @@
   .processCard { padding-left: 1rem; padding-right: 1rem; }
   .teamCard { padding: 1.5rem 1rem; }
 }
+
+/* Touch screens do not have a stable hover state, so keep every project visible. */
+@media (hover: none), (pointer: coarse) {
+  .workCard:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .workCard:hover .workCardBg { transform: none; }
+  .workCardHover { display: none; }
+}
+
+@media (max-width: 768px) {
+  .workCard::after {
+    top: -12%;
+    right: -8%;
+    display: block;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+    color: rgba(17, 17, 16, 0.1);
+    font-size: clamp(8rem, 32vw, 13rem);
+    line-height: 1;
+    z-index: 1;
+  }
+
+  .portfolioSection { padding-top: calc(var(--space-section) + var(--nav-height-scrolled)); }
+}
