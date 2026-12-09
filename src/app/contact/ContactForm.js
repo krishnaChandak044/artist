@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowRight } from '@phosphor-icons/react';
 import { SERVICES, SITE_CONFIG } from '@/lib/constants';
+import AnimatedContactField from '@/components/sections/AnimatedContactField';
 import styles from './contact.module.css';
 
 const initial = { name: '', email: '', brand: '', services: [], budget: '', timeline: '', message: '' };
@@ -27,6 +28,7 @@ export default function ContactForm() {
   };
   return <main id="main-content">
     <section className={styles.hero}><div className="container"><div className={styles.topline}><span>ARTIST / CONTACT</span><span>OPEN FOR THE RIGHT IDEAS ✳</span></div><div className={styles.heroGrid}><h1 className="text-display">Let&apos;s make<br /><em>some noise.</em></h1><div><span className={styles.asterisk}>✳</span><p>Tell us what you have in mind. The half formed ideas, ambitious plans, and impossible briefs are all welcome.</p></div></div><div className={styles.heroBottom}><span>THE FIRST STEP IS A CONVERSATION</span><span>↓</span></div></div></section>
+    <AnimatedContactField />
     <section className={styles.main}><div className="container"><div className={styles.columns}><aside className={styles.sidebar}><span className={styles.kicker}>01 / GET IN TOUCH</span><h2 className="text-display">Every great thing starts somewhere.</h2><p>Share a few details and your email app will open with everything ready to send. You can edit it before sending.</p><div className={styles.direct}><span>KEEP IT SIMPLE?</span><a href={`mailto:${SITE_CONFIG.email}`} data-cursor="link">{SITE_CONFIG.email} <ArrowUpRight size={20} /></a></div><div className={styles.sideMark} aria-hidden="true">A✳</div></aside>
       <form className={styles.form} onSubmit={submit}>
         <div className={styles.formHeader}><span>PROJECT ENQUIRY</span><span>* REQUIRED</span></div>

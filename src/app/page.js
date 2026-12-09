@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
 import {
@@ -14,6 +14,7 @@ import {
   ArrowUpRight,
 } from '@phosphor-icons/react';
 import { SERVICES, TEAM, PROCESS_STEPS, STATS } from '@/lib/constants';
+import ParticleReveal from '@/components/sections/ParticleReveal';
 import styles from './page.module.css';
 
 /* ---- Animation Variants ---- */
@@ -103,6 +104,91 @@ function AnimatedCounter({ value, label }) {
       <span className={styles.statValue}>{value}</span>
       <span className={styles.statLabel}>{label}</span>
     </motion.div>
+  );
+}
+
+/* Focus travels across the hero words; sharpness follows frame overlap. */
+function FocusHeadline() {
+  const stageRef = useRef(null);
+  const frameRef = useRef(null);
+  const wordRefs = useRef([]);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => setReducedMotion(media.matches);
+    updateMotion();
+    media.addEventListener?.('change', updateMotion);
+    return () => media.removeEventListener?.('change', updateMotion);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const stage = stageRef.current;
+    const frame = frameRef.current;
+    const words = wordRefs.current.filter(Boolean);
+    if (!stage || !frame || !words.length) return;
+
+    let x = 0, y = 0, width = 0, height = 0;
+    let index = 0, hold = 0, started = false, raf;
+    const lerp = (from, to) => from + (to - from) * 0.14;
+
+    const animate = () => {
+      const stageRect = stage.getBoundingClientRect();
+      const boxes = words.map((word) => {
+        const rect = word.getBoundingClientRect();
+        return { x: rect.left - stageRect.left, y: rect.top - stageRect.top, width: rect.width, height: rect.height };
+      });
+      const target = boxes[index];
+      if (!started) { x = target.x; y = target.y; width = target.width; height = target.height; started = true; }
+
+      const dx = target.x - x;
+      const dy = target.y - y;
+      x = lerp(x, target.x);
+      y = lerp(y, target.y);
+      width = lerp(width, target.width + Math.abs(dx) * 0.55);
+      height = lerp(height, target.height);
+      frame.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      frame.style.width = `${width}px`;
+      frame.style.height = `${height}px`;
+
+      boxes.forEach((box, wordIndex) => {
+        const overlap = Math.max(0, Math.min(box.x + box.width, x + width) - Math.max(box.x, x));
+        const sharp = Math.min(1, overlap / box.width * 1.5);
+        words[wordIndex].style.filter = `blur(${(1 - sharp) * 4.5}px)`;
+        words[wordIndex].style.opacity = String(0.34 + sharp * 0.66);
+      });
+
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
+        if (++hold >= 40) { hold = 0; index = (index + 1) % words.length; }
+      } else hold = 0;
+      raf = requestAnimationFrame(animate);
+    };
+
+    raf = requestAnimationFrame(animate);
+    const onResize = () => { started = false; };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); };
+  }, [reducedMotion]);
+
+  const wordProps = (index) => ({
+    ref: (node) => { wordRefs.current[index] = node; },
+    className: styles.focusWord,
+    style: reducedMotion ? { filter: 'blur(0px)', opacity: 1 } : undefined,
+  });
+
+  return (
+    <div className={styles.focusStage} ref={stageRef}>
+      <h1 className={`${styles.heroHeadline} text-display`} aria-label="We Make Brands Impossible to Ignore.">
+        <span className={styles.heroLine1} aria-hidden="true">
+          <span {...wordProps(0)}>We</span>{' '}<span {...wordProps(1)}>Make</span>{' '}<span {...wordProps(2)}>Brands</span>
+        </span>
+        <span className={styles.heroLine2} aria-hidden="true">
+          <em {...wordProps(3)}>Impossible</em>{' '}<span className={styles.heroAccent} {...wordProps(4)}>to</span>{' '}<span className={styles.heroAccent} {...wordProps(5)}>Ignore.</span>
+        </span>
+      </h1>
+      {!reducedMotion && <div ref={frameRef} className={styles.focusFrame} aria-hidden="true"><i className={styles.focusTopLeft} /><i className={styles.focusBottomRight} /></div>}
+    </div>
   );
 }
 
@@ -198,27 +284,7 @@ export default function Home() {
             <span>✦</span> Creative Studio
           </motion.p>
 
-          <h1 className={`${styles.heroHeadline} text-display`}>
-            <motion.span
-              className={styles.heroLine1}
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.4}
-            >
-              We Make Brands
-            </motion.span>
-            <motion.span
-              className={styles.heroLine2}
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.55}
-            >
-              <em>Impossible</em>{' '}
-              <span className={styles.heroAccent}>to Ignore.</span>
-            </motion.span>
-          </h1>
+          <FocusHeadline />
 
           <motion.p
             className={styles.heroSub}
@@ -505,6 +571,9 @@ export default function Home() {
           </motion.div>
         </div>
       </Section>
+
+      {/* ===== INTERACTIVE PARTICLE REVEAL ===== */}
+      <ParticleReveal />
 
       {/* ===== 7. TRUST / SOCIAL PROOF ===== */}
       <Section>

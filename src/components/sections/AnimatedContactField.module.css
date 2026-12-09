@@ -1,0 +1,98 @@
+.section {
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  background: var(--color-offwhite);
+  color: var(--color-black);
+}
+
+.inner {
+  width: min(880px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.copy { margin-bottom: 1.8rem; }
+.eyebrow { font: 700 .68rem/1.3 var(--font-heading); letter-spacing: .18em; color: #766b85; }
+.copy h2 { margin: .5rem 0; font: 700 clamp(2rem, 4vw, 3.2rem)/1 var(--font-display); letter-spacing: -.055em; }
+.copy > p:last-child, .hint { color: #625f5b; font-size: .9rem; }
+
+.field {
+  position: relative;
+  width: 74%;
+  min-width: min(100%, 320px);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid rgba(17, 17, 17, .13);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(20, 15, 30, .09);
+  transition: width .55s cubic-bezier(.2,.8,.2,1), padding .55s cubic-bezier(.2,.8,.2,1), background .55s ease, border-color .55s ease;
+}
+
+.field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0 1.1rem 0 1.35rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #161319;
+  font: 500 1rem/1.3 var(--font-body);
+  transition: opacity .28s ease, transform .28s ease;
+}
+.field input::placeholder { color: #89858c; }
+.field input:focus-visible { outline: 2px solid #9d83de; outline-offset: -5px; border-radius: 999px; }
+.flying input { opacity: 0; transform: translateX(14px); pointer-events: none; }
+
+.sendButton {
+  position: relative;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #17151b;
+  color: white;
+  transition: background .45s ease, color .45s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.sendButton:disabled { opacity: 1; cursor: default; }
+.sendButton:not(:disabled) { cursor: pointer; }
+.sendButton:not(:disabled):hover { transform: scale(1.04); }
+.sendButton:focus-visible { outline: 3px solid #8c71ce; outline-offset: 3px; }
+
+.buttonPlane, .buttonCheck { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.25rem; transition: opacity .36s ease, transform .48s cubic-bezier(.2,.8,.2,1); }
+.buttonPlane { opacity: 1; transform: scale(1) rotate(0); }
+.buttonCheck { opacity: 0; transform: scale(.5) rotate(-40deg); }
+.sent { width: 48%; padding: 7px; background: #f2ecff; border-color: rgba(157, 131, 222, .38); }
+.sent input { opacity: 0; transform: translateX(14px); pointer-events: none; }
+.sent .sendButton { background: #b9a2eb; color: #17151b; transform: scale(1.06); }
+.planeAway { opacity: 0; transform: scale(.3) rotate(45deg); }
+.checkIn { opacity: 1; transform: scale(1) rotate(0); }
+
+.flightPlane { position: absolute; z-index: 2; left: 24px; top: 50%; opacity: 0; pointer-events: none; font-size: 1.1rem; transform: translate(0,-50%) scale(.7); }
+.flightActive { animation: paperFlight .62s cubic-bezier(.4,0,.2,1) both; }
+@keyframes paperFlight {
+  0% { opacity: 0; transform: translate(0,-50%) scale(.7); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(240%,-190%) scale(1.15) rotate(12deg); }
+}
+
+.visuallyHidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.hint { min-height: 1.4em; margin-top: .9rem; font-size: .78rem; }
+
+@media(max-width:640px) {
+  .field { width: 100%; min-width: 0; }
+  .sent { width: 72%; }
+  .copy > p:last-child { max-width: 300px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .field, .field input, .sendButton, .buttonPlane, .buttonCheck { transition-duration: .01ms; }
+  .flightActive { animation-duration: .01ms; }
+}
