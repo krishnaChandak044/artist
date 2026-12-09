@@ -1,0 +1,86 @@
+.cursor {
+  position: fixed;
+  top: -24px;
+  left: -24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(201, 184, 255, 0.5);
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transition: width 0.35s var(--ease-out-expo),
+              height 0.35s var(--ease-out-expo),
+              border-color 0.3s ease,
+              background 0.3s ease,
+              opacity 0.3s ease;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: difference;
+}
+
+.cursor.hovering {
+  width: 64px;
+  height: 64px;
+  top: -32px;
+  left: -32px;
+  border-color: var(--color-lavender);
+  background: rgba(201, 184, 255, 0.08);
+}
+
+.cursor.hasText {
+  width: 88px;
+  height: 88px;
+  top: -44px;
+  left: -44px;
+  background: var(--color-lavender);
+  border-color: var(--color-lavender);
+  mix-blend-mode: normal;
+}
+
+.cursor.hidden {
+  opacity: 0;
+  transform: scale(0.5) !important;
+}
+
+.cursorText {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-black);
+  pointer-events: none;
+}
+
+.cursorDot {
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-lavender);
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  will-change: transform;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.cursorDot.dotHovering {
+  opacity: 0;
+  transform: scale(0) !important;
+}
+
+.cursorDot.hidden {
+  opacity: 0;
+}
+
+/* Hide custom cursor on touch devices and small viewports */
+@media (pointer: coarse), (hover: none), (max-width: 968px) {
+  .cursor,
+  .cursorDot {
+    display: none !important;
+  }
+}

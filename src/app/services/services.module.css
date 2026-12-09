@@ -1,0 +1,344 @@
+/* =========================================
+   SERVICES PAGE STYLES
+   ========================================= */
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 70svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-black);
+  overflow: hidden;
+  padding-top: calc(var(--nav-height) + var(--space-3xl));
+  padding-bottom: var(--space-4xl);
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heroBlob1 {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: var(--color-blush);
+  filter: blur(140px);
+  opacity: 0.12;
+  top: 20%;
+  right: 10%;
+  animation: floatSlow 22s ease-in-out infinite;
+}
+
+.heroBlob2 {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: var(--color-mint);
+  filter: blur(120px);
+  opacity: 0.1;
+  bottom: 15%;
+  left: 15%;
+  animation: floatSlow 18s ease-in-out infinite reverse;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.heroTitle {
+  font-size: var(--text-hero);
+  line-height: 1.05;
+}
+
+.heroWordCycle {
+  position: relative;
+  display: inline-block;
+  min-width: 250px;
+  text-align: left;
+}
+
+.cycleWord {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s var(--ease-out-expo);
+}
+
+.cycleWordActive {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heroSub {
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  max-width: 550px;
+}
+
+/* ===== SERVICE BLOCKS ===== */
+.servicesSection {
+  padding: var(--space-section) 0;
+  background: var(--color-dark);
+}
+
+.serviceBlock {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: var(--space-4xl);
+  align-items: center;
+  padding: var(--space-4xl) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.serviceBlock:last-child {
+  border-bottom: none;
+}
+
+.serviceBlockReversed {
+  direction: rtl;
+}
+
+.serviceBlockReversed > * {
+  direction: ltr;
+}
+
+/* Visual / Icon side */
+.serviceVisual {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-lg);
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.serviceVisualIcon {
+  opacity: 0.6;
+  transition: all 0.4s ease;
+}
+
+.serviceBlock:hover .serviceVisualIcon {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.serviceVisualNumber {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.04);
+  line-height: 1;
+}
+
+/* Content side */
+.serviceContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.serviceBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+  width: fit-content;
+}
+
+.serviceTitle {
+  font-size: var(--text-3xl);
+  color: var(--color-offwhite);
+}
+
+.serviceDesc {
+  font-size: var(--text-base);
+  color: var(--color-muted-light);
+  line-height: 1.7;
+}
+
+.serviceIncludes {
+  margin-top: var(--space-md);
+}
+
+.includesLabel {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+}
+
+.includesList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm) var(--space-xl);
+}
+
+.includesItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-muted-light);
+}
+
+.includesStar {
+  font-size: 0.6rem;
+  flex-shrink: 0;
+}
+
+.serviceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-top: var(--space-sm);
+}
+
+.serviceLink:hover {
+  gap: 0.6rem;
+}
+
+/* ===== CTA ===== */
+.ctaSection {
+  padding: var(--space-5xl) 0;
+  background: var(--color-black);
+}
+
+.ctaContent {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.ctaTitle {
+  font-size: var(--text-3xl);
+}
+
+.ctaSub {
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  max-width: 500px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .serviceBlock {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .serviceBlockReversed {
+    direction: ltr;
+  }
+
+  .serviceVisual {
+    aspect-ratio: 16/9;
+  }
+
+  .includesList {
+    grid-template-columns: 1fr;
+  }
+
+  .heroWordCycle {
+    min-width: 150px;
+  }
+}
+
+/* Editorial maximalism refresh */
+
+.hero { min-height: 66svh; background: var(--color-black); border-bottom: 1px solid var(--color-border); }
+.heroContent { align-items: flex-start; text-align: left; max-width: var(--container-max); }
+.heroTitle { line-height: .95; max-width: 1050px; }
+.heroSub { color: var(--color-muted-light); }
+.heroBlob1, .heroBlob2, .blob1, .blob2 { display: none; }
+.sectionHeader { align-items: flex-start; text-align: left; }
+.ctaContent { align-items: flex-start; text-align: left; }
+.ctaTitle { line-height: 1.02; }
+@media (max-width: 768px) { .hero { min-height: 56svh; } .heroTitle { font-size: clamp(3.4rem, 11vw, 6rem); } }
+
+
+/* Editorial maximalism refresh */
+
+.serviceBlock { border-top: 1px solid var(--color-border); }
+.serviceVisual { border-radius: 2px; }
+.serviceVisualIcon { filter: none; }
+
+/* Artist editorial system — services */
+.hero { background: var(--color-blush); color: var(--color-black); min-height: 85svh; padding-top: calc(var(--nav-height) + 4rem); }
+.hero::before { content: 'ARTIST / SERVICES'; position: absolute; left: clamp(1.25rem, 4vw, 4rem); top: calc(var(--nav-height) + 2rem); border-top: 1px solid currentColor; width: calc(100% - clamp(2.5rem, 8vw, 8rem)); padding-top: 1rem; font: 700 .73rem/1 var(--font-heading); letter-spacing: .16em; }
+.hero::after { content: '✳'; position: absolute; right: -3vw; bottom: -16vw; font: 800 46vw/1 var(--font-display); opacity: .12; pointer-events: none; }
+.heroContent { width: 100%; gap: 2.5rem; }
+.heroContent :global(.badge) { color: var(--color-black); border-color: var(--color-black); }
+.heroTitle { color: var(--color-black); font-size: clamp(4.5rem, 11vw, 11rem); letter-spacing: -.09em; }
+.heroSub { color: #553b3b; max-width: 650px; font-size: clamp(1.2rem, 1.8vw, 1.7rem); }
+.servicesSection { background: var(--color-offwhite); color: var(--color-black); }
+.serviceBlock { gap: clamp(2rem, 5vw, 6rem); padding: clamp(4rem, 7vw, 8rem) 0; border-color: var(--color-black); }
+.serviceVisual { background: var(--service-accent) !important; border: 1px solid var(--color-black) !important; border-radius: 0; justify-content: flex-start; align-items: flex-start; padding: 1.5rem; }
+.serviceVisual::before { content: 'ARTIST / CREATIVE SERVICES'; position: absolute; top: 1.5rem; left: 1.5rem; font: 700 .7rem/1 var(--font-heading); letter-spacing: .16em; color: var(--color-black); }
+.serviceVisual::after { content: '✳'; position: absolute; right: -2rem; bottom: -8rem; font: 800 25rem/1 var(--font-display); color: rgba(17,17,16,.13); }
+.serviceVisualIcon { color: var(--color-black) !important; position: absolute; right: 1.5rem; top: 1.25rem; opacity: 1; z-index: 2; }
+.serviceVisualWord { position: absolute; left: 1.2rem; bottom: 2rem; color: var(--color-black); font: 800 clamp(3.5rem, 6vw, 7rem)/.85 var(--font-display); letter-spacing: -.09em; max-width: 95%; overflow-wrap: anywhere; z-index: 2; }
+.serviceVisualNumber { top: 40%; bottom: auto; right: 1.5rem; font-size: clamp(4rem, 7vw, 8rem); color: rgba(17,17,16,.2); }
+.serviceBadge { background: none !important; color: var(--color-black) !important; border-color: var(--color-black) !important; border-radius: 2px; }
+.serviceTitle { font-size: clamp(3rem, 5vw, 6rem); line-height: .95; letter-spacing: -.07em; color: var(--color-black); }
+.serviceDesc { color: #4e4b45; }
+.includesLabel { color: var(--color-black); }
+.includesItem { color: #4e4b45; }
+.serviceLink { border-bottom: 1px solid var(--color-black); padding: .75rem 0; width: fit-content; color: var(--color-black) !important; }
+.ctaSection { background: var(--color-butter); color: var(--color-black); }
+.ctaTitle { font-size: clamp(3rem, 6vw, 7rem); max-width: 900px; }
+.ctaSub { color: #534d3d; }
+.ctaSection :global(.btn-primary) { background: var(--color-black); color: var(--color-offwhite); }
+@media(max-width:768px) {
+  .hero { min-height: 56svh; padding-top: calc(var(--nav-height) + 2.5rem); }
+  .hero::before, .hero::after { display: none; }
+  .heroTitle { font-size: clamp(2.3rem, 9.5vw, 4.2rem); letter-spacing: -.06em; line-height: 0.95; }
+  .heroSub { font-size: 1.1rem; }
+  .serviceBlock { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+  .serviceVisual { aspect-ratio: 1.5; overflow: hidden; position: relative; }
+  .serviceVisualWord { font-size: clamp(2rem, 8vw, 3.8rem); line-height: 0.9; }
+  .serviceTitle { font-size: clamp(2rem, 7vw, 3.5rem); }
+  .ctaTitle { font-size: clamp(2rem, 8vw, 3.5rem); }
+}
+@media(max-width:480px) {
+  .heroTitle { font-size: clamp(2rem, 9vw, 3.2rem); }
+  .heroWordCycle { min-width: 140px; }
+  .serviceVisualWord { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+  .serviceTitle { font-size: clamp(1.75rem, 6.5vw, 2.6rem); }
+  .serviceVisual { aspect-ratio: 1.35; padding: 1rem; }
+  .serviceVisual::before { font-size: 0.6rem; top: 1rem; left: 1rem; }
+}
+.heroWordCycle .cycleWord { color: var(--color-black) !important; text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .06em; }

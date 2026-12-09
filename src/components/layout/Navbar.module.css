@@ -1,0 +1,274 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  height: var(--nav-height);
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.navbar.scrolled {
+  height: var(--nav-height-scrolled);
+  background: rgba(13, 13, 13, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: var(--space-xl);
+}
+
+/* --- Logo --- */
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform var(--transition-sm);
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+.logoEn {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-offwhite);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.logoHi {
+  font-family: var(--font-hindi);
+  font-size: 1.6rem;
+  color: var(--color-lavender);
+  line-height: 1;
+}
+
+/* --- Nav Links --- */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  list-style: none;
+}
+
+.navLink {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted-light);
+  transition: color var(--transition-sm);
+  padding: 0.5rem 0;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--color-offwhite);
+}
+
+.navLink.active {
+  color: var(--color-lavender);
+}
+
+.activeMarker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-lavender);
+  border-radius: var(--radius-pill);
+}
+
+/* --- Nav CTA --- */
+.navCta {
+  font-size: 0.85rem !important;
+  padding: 0.65rem 1.5rem !important;
+}
+
+/* --- Hamburger --- */
+.hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-offwhite);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-sm);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hamburger:hover,
+.hamburger:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Mobile Menu --- */
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+}
+
+.mobileMenuInner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-dark);
+  display: flex;
+  flex-direction: column;
+  padding: max(1.5rem, env(safe-area-inset-top, 1.5rem)) 1.5rem max(2rem, env(safe-area-inset-bottom, 2rem));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-left: 1px solid var(--color-border);
+}
+
+.mobileMenuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-xl);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobileCloseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--color-offwhite);
+  transition: background var(--transition-sm), transform var(--transition-sm);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobileCloseBtn:hover,
+.mobileCloseBtn:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  transform: scale(1.05);
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--color-muted-light);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition-sm);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.mobileLink:hover,
+.mobileLink:focus-visible,
+.mobileLinkActive {
+  color: var(--color-offwhite);
+}
+
+.mobileLinkActive {
+  color: var(--color-lavender);
+}
+
+.mobileLinkNumber {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-weight: 400;
+  min-width: 1.5rem;
+}
+
+.mobileStar {
+  margin-left: auto;
+  color: var(--color-lavender);
+  font-size: 1rem;
+}
+
+.mobileFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-xl);
+}
+
+.mobileEmail {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 968px) {
+  .navLinks,
+  .navCta {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: block;
+  }
+}
+
+/* Editorial maximalism refresh */
+
+.navbar.scrolled { background: rgba(17,17,16,.95); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.logoEn { letter-spacing: -.075em; }
+.activeMarker { height: 1px; border-radius: 0; }
+
+/* Navigation over the editorial color-block heroes */
+.navbar.onLight { color: var(--color-black); }
+.onLight .logoEn, .onLight .logoHi, .onLight .navLink, .onLight .hamburger { color: var(--color-black); }
+.onLight .navLink.active { color: #a43f45; }
+.onLight .activeMarker { background: var(--color-black); }
+.onLight .navCta { background: var(--color-black); color: var(--color-offwhite); }
+.onLight .navCta:hover { background: #3b3532; }
+/* Bilingual wordmark: आर्ट in Devanagari + ist in Latin */
+.logo { gap: 0; }
+.logoEn { margin-left: -.055em; font-size: 1.65rem; letter-spacing: -.075em; }
+.logoHi { font-size: 1.55rem; }
+/* Restore original Art + तिस्ट wordmark proportions */
+.logo { gap: .1em; }
+.logoEn { margin-left: 0; font-size: 1.75rem; letter-spacing: -.04em; }
+.logoHi { font-size: 1.6rem; }
